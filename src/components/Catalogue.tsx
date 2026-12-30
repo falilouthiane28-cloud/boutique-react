@@ -4,9 +4,10 @@ import { CarteProduit } from "./CarteProduit";
 
 type CatalogueProps = {
   produits: Produit[];
+  onAjouter: (produit: Produit) => void;
 };
 
-export function Catalogue({ produits }: CatalogueProps) {
+export function Catalogue({ produits, onAjouter }: CatalogueProps) {
   if (produits.length === 0) {
     return <p>Aucun produit ne correspond à votre recherche.</p>;
   }
@@ -18,6 +19,7 @@ export function Catalogue({ produits }: CatalogueProps) {
           key={produit.id}
           produit={produit}
           formatPrix={formatPrix}
+          onAjouter={onAjouter}
         />
       ))}
     </div>
