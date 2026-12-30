@@ -29,4 +29,4 @@ Les fichiers `catalogue.ts`, `panier.ts`, `outils.ts` et `types.ts` sont identiq
 
 Un avantage de React est que l'interface se met à jour quand l'état change, sans devoir appeler manuellement `afficherPanier()` ou `afficherCatalogue()`.
 
-Une difficulté a été de comprendre où conserver les états et comment transmettre les valeurs et les fonctions entre composants avec les props. Il faut distinguer l'état (les données qui changent) des valeurs calculées à partir de cet état.
+Une difficulté a été de comprendre où conserver les états et comment transmettre les valeurs et les fonctions entre composants avec les props. Il faut distinguer l'état (les données qui changent) des valeurs calculées à partir de cet état. plus ultra!
