@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# Mini-boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mini-boutique est une application React et TypeScript qui affiche un catalogue de produits, permet de le rechercher et de le filtrer, et gère un panier.
 
-Currently, two official plugins are available:
+## Installation et lancement
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Depuis le dossier `boutique-react` :
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comparaison des ateliers
+
+### Affichages du panier et du catalogue
+
+Dans l'atelier 1, `main.ts` appelle explicitement `afficherPanier()` 6 fois et `afficherCatalogue()` 7 fois, soit 13 appels au total, pour actualiser l'affichage après les actions et au démarrage.
+
+Dans l'atelier 2, l'application React active (`main.tsx`, `App.tsx` et les composants) n'appelle aucune de ces fonctions : React réaffiche les composants quand leur état ou leurs props changent. Le fichier `src/main.ts` présent dans ce projet est une copie de l'atelier 1, mais il n'est pas chargé par l'application.
+
+### Fichiers identiques
+
+Les fichiers `catalogue.ts`, `panier.ts`, `outils.ts` et `types.ts` sont identiques dans les deux ateliers. Ils contiennent les données et les règles métier de la boutique, qui peuvent être réutilisées indépendamment de la façon dont l'interface est affichée.
+
+`main.ts` est également identique, mais dans l'atelier React il s'agit d'une copie inutilisée : le point d'entrée React est `main.tsx`.
+
+### Mon retour sur React
+
+Un avantage de React est que l'interface se met à jour quand l'état change, sans devoir appeler manuellement `afficherPanier()` ou `afficherCatalogue()`.
+
+Une difficulté a été de comprendre où conserver les états et comment transmettre les valeurs et les fonctions entre composants avec les props. Il faut distinguer l'état (les données qui changent) des valeurs calculées à partir de cet état.
